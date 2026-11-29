@@ -1,0 +1,99 @@
+---
+import Topic from '../../layouts/Topic.astro';
+
+/* From docs/features.md in the product repo: "Reddit from its public pages",
+   "Script-only pages read from the data they declare" and "... from the
+   alternate they declare". */
+const faq = [
+  {
+    q: 'Do I need a Reddit API key?',
+    a: 'No. Svipall reads the pages www.reddit.com serves a visitor who is not signed in, the way a browser would, so there is no app to register and no key to paste.',
+  },
+  {
+    q: 'Does it read every comment in a thread?',
+    a: 'It reads the comments the first page of a thread carries, about 25 top-level ones with their replies, and says how many of the total that is.',
+  },
+  {
+    q: 'Can it read Reddit as my own account?',
+    a: 'Yes. Sign in once yourself, and pass that profile when you ask: the address is then read as your account sees it. Svipall never signs in for you.',
+  },
+  {
+    q: 'What about the .json and old.reddit.com addresses?',
+    a: 'Reddit closed them to visitors who are not signed in in 2026. Svipall reads the matching public page instead and the result says it did.',
+  },
+];
+---
+
+<Topic
+  title="Reddit MCP for Claude and Cursor, with no API key"
+  description="A Reddit MCP that reads threads, comments, feeds and searches the way a visitor sees them, plus Bluesky, Mastodon and X posts. Free, local, no Reddit API key."
+  path="/reddit/"
+  faq={faq}
+>
+  <section class="tp-hero">
+    <p class="tp-kicker in">Reddit · Bluesky · Mastodon · X</p>
+    <h1 class="in">A <b>Reddit MCP</b> that reads Reddit the way a visitor does</h1>
+    <p class="tp-lede in2">
+      Ask your AI what a thread says, and Svipall brings back the posts and comments with their
+      author, score, time and how deep each reply sits. It reads the public pages from your own
+      computer, so there is no Reddit app to register and no API key to wait for.
+    </p>
+    <p class="tp-cta in3"><a class="hx-btn" href="/#get">Get it free</a><a class="hx-btn2" href="#reddit">What it reads</a></p>
+  </section>
+
+  <section id="reddit" class="sec">
+    <h2 class="rv">A <b>Reddit MCP for Claude</b>, Cursor and Codex</h2>
+    <div class="tp-grid">
+      <article class="tp-card rv">
+        <h3>A thread</h3>
+        <p>The post and the comments its first page carries, about 25 top-level ones with their replies, with a note saying how many of the total that is.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>A community's feed or a search</h3>
+        <p>One entry per post, ending with the address of the next page, which your AI can read the same way.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>A community's rules</h3>
+        <p>Read from the community page, so your AI can check them before suggesting where to post.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>As your own account</h3>
+        <p>Sign in once yourself and Svipall keeps that login for later visits, when a page is only shown to members.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">A <b>Reddit scraper</b> with nothing to write</h2>
+    <div class="tp-prose rv">
+      <p>
+        A Reddit scraper usually means a script, a registered app and a rate limit to plan around.
+        Here your AI asks in plain words and gets the thread back as text it can quote. If you came
+        looking for a Reddit API alternative, that is the trade: the public pages, read as a visitor
+        reads them, rather than everything the API used to return.
+      </p>
+      <p>
+        Reddit closed its <code>.json</code> and <code>.rss</code> addresses and old.reddit.com to
+        visitors who are not signed in in 2026. Svipall reads the matching public page and says so.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">Bluesky, Mastodon and X, <b>too</b></h2>
+    <div class="tp-grid">
+      <article class="tp-card rv">
+        <h3>Bluesky</h3>
+        <p>A profile with its posts, or a post with the replies it was served with, each with author, time and counts. Read in under a second, which makes it a quick Bluesky scraper for your AI.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>Mastodon and ActivityPub</h3>
+        <p>A Mastodon profile comes back as its latest posts, and a post on any ActivityPub server with its author, time and counts.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>A post on X</h3>
+        <p>Its text and date. A single Mastodon or X post read this way comes without its replies, and the result says so.</p>
+      </article>
+    </div>
+  </section>
+</Topic>

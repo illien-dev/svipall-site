@@ -1,0 +1,94 @@
+---
+import Topic from '../../layouts/Topic.astro';
+
+/* From docs/features.md in the product repo ("TikTok from what its app is
+   answered") and skill/SKILL.md ("Watching a video"). */
+const faq = [
+  {
+    q: 'Do I need a TikTok account?',
+    a: 'Not for a video, a profile page or the trending hashtags. TikTok keeps some hashtags, searches and profile video lists for signed-in visitors, and when that happens the result says so instead of coming back empty.',
+  },
+  {
+    q: 'Do I need a TikTok API key or Python?',
+    a: 'No. Svipall opens the page the way a visitor does and reads the data the site sends its own app. Your AI asks in plain words, and nothing is signed or asked for that the page did not ask for itself.',
+  },
+  {
+    q: 'How many comments does it read?',
+    a: 'The first 20 comments of a video. Asking for more scrolls the page further, the way a person would.',
+  },
+  {
+    q: 'Can it make a transcript of a TikTok?',
+    a: 'Yes. It reads the captions of the video, or transcribes its speech on your computer with the speech model installed, using the same visit the page was served in.',
+  },
+];
+---
+
+<Topic
+  title="TikTok scraper for your AI: videos, comments, transcripts"
+  description="A free TikTok scraper your AI app runs for you: videos with their comments, hashtags, profiles and transcripts, read from your computer with no API key."
+  path="/tiktok/"
+  faq={faq}
+>
+  <section class="tp-hero">
+    <p class="tp-kicker in">TikTok · videos · hashtags · comments</p>
+    <h1 class="in">A <b>TikTok scraper</b> your AI runs for you</h1>
+    <p class="tp-lede in2">
+      Paste a TikTok link into Claude, Cursor or Codex and ask about it. Svipall opens the page the
+      way a visitor does, reads the data TikTok sends its own app, and hands your AI the video, its
+      comments and what was said in it. There is no script to write and no key to buy.
+    </p>
+    <p class="tp-cta in3"><a class="hx-btn" href="/#get">Get it free</a><a class="hx-btn2" href="#reads">What it reads</a></p>
+  </section>
+
+  <section id="reads" class="sec">
+    <h2 class="rv">What it reads <b>on TikTok</b></h2>
+    <div class="tp-grid">
+      <article class="tp-card rv">
+        <h3>A video</h3>
+        <p>Its caption, counts, sound, hashtags and author, and the first 20 comments. That makes it a TikTok comments scraper too, for the comments a visitor sees first.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>A list of videos</h3>
+        <p>A hashtag, a search, a topic, the explore page or a profile come back as one line per video, with its address and its counts. Your AI can ask for more and the page scrolls further.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>The trending hashtags</h3>
+        <p>The ranking TikTok shows a visitor who is not signed in, read the same way.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>What was said</h3>
+        <p>The captions of a video, or its speech transcribed on your computer, as a timeline with the minute and second of every line.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">A <b>TikTok transcript generator</b> inside your AI app</h2>
+    <div class="tp-prose rv">
+      <p>
+        A TikTok transcript generator is usually a website: paste a link, wait, copy the text. With
+        Svipall the transcript goes straight to your AI, next to the frames of the video, so it can
+        quote what was said and describe what was shown.
+      </p>
+      <p>
+        Put the two together and your AI becomes a TikTok video summarizer that can say where in
+        the video each point came from. It works the same way for <a href="/video/">YouTube and Vimeo videos</a>.
+      </p>
+      <p>
+        Your AI reaches it as a TikTok MCP, through the same tools it uses for everything else
+        Svipall reads, from news sites to <a href="/reddit/">Reddit threads</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">What it <b>cannot</b> read</h2>
+    <div class="tp-prose rv">
+      <ul>
+        <li><b>Pages TikTok keeps for signed-in visitors.</b> Some hashtags, searches and profile video lists. The result says when that happened.</li>
+        <li><b>More than a visitor sees.</b> Each read is one visit in a real browser window, the way a person opens the page.</li>
+        <li><b>Private accounts.</b> Svipall gives you no access a visitor does not have.</li>
+      </ul>
+    </div>
+  </section>
+</Topic>

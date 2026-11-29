@@ -1,0 +1,21 @@
+# Svipall
+
+> A free, open-source web scraping MCP and web search MCP that runs on your own computer. It lets Claude, Cursor, Codex and other AI apps read pages past bot walls, search without an API key, crawl sites, and read YouTube, TikTok, Reddit and PDFs.
+
+Svipall is one program (an MCP server, a CLI and a local REST API) written in Rust, under AGPL-3.0. There is no account and no API key. When a site still refuses it, the AI app is told which wall it met instead of being handed the wall as the page.
+
+## Pages
+
+- [Svipall](https://svipall.ilien.dev/): what it does, and how to set it up in Claude Code or another AI app
+- [Can Claude watch videos?](https://svipall.ilien.dev/video/): YouTube, Vimeo and TikTok transcripts, frames and podcasts
+- [TikTok scraper](https://svipall.ilien.dev/tiktok/): TikTok videos, comments, hashtags, profiles and transcripts
+- [Reddit MCP](https://svipall.ilien.dev/reddit/): Reddit threads and feeds, Bluesky, Mastodon and X posts
+- [A Firecrawl alternative](https://svipall.ilien.dev/firecrawl-alternative/): how it compares with hosted scraping and search APIs
+
+## Docs
+
+- [Install](https://svipall.ilien.dev/docs/install/): every way to install it
+- [Features](https://svipall.ilien.dev/docs/features/): everything it does, tool by tool
+- [What it can't do](https://svipall.ilien.dev/docs/limits/): the limits, stated on purpose
+- [Privacy](https://svipall.ilien.dev/docs/privacy/): what leaves your computer
+- [Source code](https://github.com/ilien-dev/svipall)

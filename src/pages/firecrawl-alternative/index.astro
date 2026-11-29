@@ -1,0 +1,100 @@
+---
+import Topic from '../../layouts/Topic.astro';
+
+/* What Svipall does comes from the product repo (README.md, docs/features.md,
+   docs/limits.md). What the hosted services do is kept to what their own
+   pages state in general terms: an account, a key, credits. */
+const faq = [
+  {
+    q: 'Is Svipall a drop-in replacement for the Firecrawl API?',
+    a: 'No. It gives your AI app the same jobs as tools over MCP (read a page, search, crawl a site, hand back Markdown), but it does not speak Firecrawl\'s API. The same binary also answers on the command line and on a local REST API.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'Nothing. It is open source under AGPL-3.0, with no account, no API key and no credits.',
+  },
+  {
+    q: 'Does it come with proxies?',
+    a: 'No. It visits from your own internet connection unless you set up proxies of your own, and it pays no captcha service: puzzles are answered on your computer, or by you.',
+  },
+  {
+    q: 'Does it get past every bot wall?',
+    a: 'No. It starts with a plain request and moves up to a disguised browser and a browser that moves like a person only when a site pushes back. Some sites still refuse, and your AI is told which wall it met.',
+  },
+];
+---
+
+<Topic
+  title="A free Firecrawl alternative that runs on your computer"
+  description="A free, open-source Firecrawl alternative and Tavily alternative: search, scrape, crawl and get Markdown for your AI, on your own computer, with no API key."
+  path="/firecrawl-alternative/"
+  faq={faq}
+>
+  <section class="tp-hero">
+    <p class="tp-kicker in">Firecrawl · Tavily · Crawl4AI</p>
+    <h1 class="in">A <b>Firecrawl alternative</b> that runs on your own computer</h1>
+    <p class="tp-lede in2">
+      The hosted Firecrawl and Tavily APIs, and Crawl4AI's cloud, are services: your AI calls them
+      with a key, and each call costs credits. Svipall is one program on your computer. It reads
+      pages, searches, crawls sites and hands back Markdown, with no key, no account and nothing in
+      between you and the site.
+    </p>
+    <p class="tp-cta in3"><a class="hx-btn" href="/#get">Get it free</a><a class="hx-btn2" href="#compare">Compare them</a></p>
+  </section>
+
+  <section id="compare" class="sec">
+    <h2 class="rv">Svipall and <b>the hosted services</b></h2>
+    <div class="tp-table-wrap rv">
+      <table class="tp-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Svipall</th><th scope="col">A hosted scraping or search API</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Where it runs</th><td>On your computer: Windows, macOS or Linux</td><td>On the service's servers</td></tr>
+          <tr><th scope="row">To start</th><td>Nothing to sign up for</td><td>An account and an API key</td></tr>
+          <tr><th scope="row">Price</th><td>Free, open source under AGPL-3.0</td><td>Credits per call, usually with a free tier</td></tr>
+          <tr><th scope="row">Your pages</th><td>Go from the site to you, then to your AI app</td><td>Pass through the service</td></tr>
+          <tr><th scope="row">Bot walls</th><td>Climbs from a plain request to a browser that moves like a person, and says when a site still refuses</td><td>Depends on the service</td></tr>
+          <tr><th scope="row">Beyond pages</th><td><a href="/video/">Video transcripts and frames</a>, <a href="/tiktok/">TikTok</a>, <a href="/reddit/">Reddit</a>, PDFs and documents</td><td>Depends on the service</td></tr>
+          <tr><th scope="row">Proxies and scale</th><td>Your own connection, or proxies you bring</td><td>The service's proxies and capacity</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">Also a <b>Tavily alternative</b> for search</h2>
+    <div class="tp-prose rv">
+      <p>
+        Svipall is a web search MCP without API key or account. It asks several search engines at
+        once, keeps what they agree on, and your AI can then read each result in full with the same
+        tool that reads any other page.
+      </p>
+      <p>
+        That covers what people look for in a self hosted Firecrawl alternative, with nothing to
+        host: no containers, no queue, no database to run. Install one program and your AI app
+        starts it when it needs the web.
+      </p>
+      <p>
+        Every part of it is in one repository you can read, build and change, so it is a Firecrawl
+        alternative open source end to end. It is also a Crawl4AI alternative for people who would rather
+        not write the Python around a crawler: your AI asks, and Svipall crawls the site, follows
+        its sitemap and writes the pages to a file.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">What it <b>does not</b> do</h2>
+    <div class="tp-prose rv">
+      <p>A free Firecrawl alternative that runs on one computer gives some things up:</p>
+      <ul>
+        <li><b>No bundled proxies.</b> It visits from your own connection unless you bring proxies.</li>
+        <li><b>No paid captcha solving.</b> Puzzles are answered on your computer, or handed to you on a local page.</li>
+        <li><b>No hosted scale.</b> It is sized to the machine it runs on, not to a data centre.</li>
+        <li><b>Not every wall.</b> Some sites refuse it whatever it tries, and your AI is told so.</li>
+      </ul>
+      <p>The full list is in <a href="/docs/limits/">what it can't do</a>.</p>
+    </div>
+  </section>
+</Topic>

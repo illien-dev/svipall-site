@@ -1,0 +1,107 @@
+---
+import Topic from '../../layouts/Topic.astro';
+
+/* Every fact here comes from the product repo: skill/SKILL.md ("Watching a
+   video") and docs/features.md ("Recordings as what they say", "TikTok"). */
+const faq = [
+  {
+    q: 'Can Claude watch videos on its own?',
+    a: 'No. Claude reads text and pictures, and a video on the web is neither. With Svipall installed, a video reaches it as both, the captions as a timeline and the frames as pictures with the time on each, so it can answer about what was said and what was shown.',
+  },
+  {
+    q: 'What if a YouTube video has no captions?',
+    a: 'Svipall transcribes the speech on your computer once the speech model is installed with svipall models install. Nothing is uploaded to a transcription service.',
+  },
+  {
+    q: 'Which videos does it read?',
+    a: 'YouTube and Vimeo pages, TikTok videos, and audio or video files, recognised by the type the server declares and not only by the extension. A podcast episode is read from the transcript its publisher wrote, when there is one.',
+  },
+  {
+    q: 'Can it read the small text on a slide?',
+    a: 'Yes. Your AI asks for one moment and the part of the frame it needs, at the video\'s own resolution. With the text reader installed, the text on each frame is already in the timeline.',
+  },
+  {
+    q: 'Does it cost anything?',
+    a: 'No. Svipall is free and open source under AGPL-3.0, with no account and no API key.',
+  },
+];
+---
+
+<Topic
+  title="Can Claude watch videos? YouTube and TikTok, with Svipall"
+  description="Can Claude watch videos? With Svipall it gets the transcript and the frames of YouTube, Vimeo and TikTok videos, read on your own computer, for free."
+  path="/video/"
+  faq={faq}
+>
+  <section class="tp-hero">
+    <p class="tp-kicker in">Videos · YouTube · TikTok · podcasts</p>
+    <h1 class="in"><b>Can Claude watch videos?</b> With Svipall, it can.</h1>
+    <p class="tp-lede in2">
+      An AI app on its own gets a video page and little else. Svipall hands it what a person takes
+      from the video: what is said, as a timeline of captions, and what is shown, as frames with the
+      time on each. It runs on your computer and works in Claude, Cursor, Codex and any other app
+      that takes MCP add-ons.
+    </p>
+    <p class="tp-cta in3"><a class="hx-btn" href="/#get">Get it free</a><a class="hx-btn2" href="#what">What your AI gets</a></p>
+  </section>
+
+  <section id="what" class="sec">
+    <h2 class="rv">What your AI <b>gets from a video</b></h2>
+    <div class="tp-grid">
+      <article class="tp-card rv">
+        <h3>The transcript, with the chapters</h3>
+        <p>Captions and chapters come back as one timeline, each line marked with its minute and second, so an answer can point at the moment it came from.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>The frames, as contact sheets</h3>
+        <p>Sixteen moments a sheet, with the time in the corner of every cell. Your AI uses them to find the part of the video it needs.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>A closer look at one part</h3>
+        <p>For a stretch of the video it captures up to 120 frames. For one moment it can crop a part of the frame at the video's own resolution, which is how it reads the small print on a slide.</p>
+      </article>
+      <article class="tp-card rv">
+        <h3>The moment you cannot place</h3>
+        <p>Ask for "the pricing table" and it returns the moments where those words were said, shown on screen or seen in the picture, once the picture search is installed.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">A <b>YouTube transcript MCP</b>, and the frames too</h2>
+    <div class="tp-prose rv">
+      <p>
+        Most of what people install as a YouTube MCP returns the captions and stops there. Svipall
+        gives the captions and the pictures together, so your AI can answer "what was on the screen
+        when she said that?" A video with no captions is transcribed on your computer once the speech
+        model is installed (<code>svipall models install</code>).
+      </p>
+      <p>
+        Searching for "AI watch video and summarize" usually turns up a website you paste a link
+        into. Here the summary happens in the AI app you already use, and the video is read from
+        your own connection.
+      </p>
+      <p>
+        You do not need to extract frames from video files yourself. Your AI asks for the part it
+        wants, and with the text reader installed it can read text from video frames too: the words
+        on each frame land in the timeline as <code>on screen:</code>.
+      </p>
+      <p>
+        The same goes for audio. A podcast episode comes back as its podcast transcript when the
+        publisher wrote one, and otherwise as speech recognised on your computer.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">Ask for it <b>in your own words</b></h2>
+    <ul class="tp-ask">
+      <li class="rv">"Summarize this YouTube video and list every product it mentions."</li>
+      <li class="rv">"What does the slide at 12:30 say?"</li>
+      <li class="rv">"Find the part where they show the pricing table."</li>
+      <li class="rv">"Give me the transcript of this TikTok, with the times."</li>
+      <li class="rv">"What does this podcast episode say about battery life?"</li>
+    </ul>
+    <p class="sub rv">TikTok has more than videos: hashtags, profiles and comments. <a href="/tiktok/">Read what Svipall gets from TikTok</a>.</p>
+  </section>
+</Topic>
