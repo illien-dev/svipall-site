@@ -90,3 +90,11 @@ details.faq[open] p{animation:none}
 .hero-ver:hover .hero-ver-go svg{transform:translateX(3px)}
 .hero-ver:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.hero-ver-dot::after{animation:none}}
+
+/* "Use it for": the topic pages, under the footer row, so every one of them
+   has a link from the product page. */
+.th .use-for{max-width:1280px;margin:0 auto;padding:0 32px 36px;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:15px;color:var(--quiet)}
+.th .use-for b{color:var(--ink);margin-right:6px}
+.th .use-for a{display:inline-flex;align-items:center;min-height:44px;color:var(--quiet);text-decoration:none;transition:color .25s}
+.th .use-for a:hover{color:var(--ac-text)}
+@media (max-width:760px){.th .use-for{padding:0 20px 32px}}

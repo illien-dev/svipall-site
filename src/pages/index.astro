@@ -40,9 +40,9 @@ const releaseTag = release
 const after = afterHeader.replace(cta, (m) => m + releaseTag);
 
 const site = 'https://svipall.ilien.dev';
-const title = 'Svipall — free web access for your AI, no API key';
+const title = 'Svipall: free web scraping MCP and web search for your AI';
 const description =
-  'Svipall is a free, open-source add-on that lets Claude, Cursor, Codex and other AI apps read websites, get past "checking your browser" screens, search without a key, watch videos and track page changes. Runs on your computer; no account.';
+  'A free, open-source web scraping MCP and web search MCP for Claude, Cursor and Codex: pages past bot walls, YouTube, TikTok, Reddit and PDFs, on your computer.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -56,6 +56,17 @@ const jsonLd = {
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   codeRepository: 'https://github.com/ilien-dev/svipall',
+  featureList: [
+    'Reads web pages as Markdown, past "checking your browser" walls',
+    'Web search without an API key',
+    'YouTube, Vimeo and TikTok transcripts and frames',
+    'TikTok videos, comments, hashtags and profiles',
+    'Reddit threads, Bluesky, Mastodon and X posts',
+    'PDF, Word, Excel, PowerPoint and EPUB to Markdown',
+    'Website change monitoring',
+    'Page screenshots',
+    'Local captcha answering',
+  ],
   ...(release ? { softwareVersion: release.version.replace(/^v/, '') } : {}),
 };
 ---
@@ -67,7 +78,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="give Claude web access, free web search MCP server, MCP server no API key, AI web browsing, read any website with AI, AI price tracker, summarize video with AI, local web scraping MCP, Firecrawl alternative, Tavily alternative" />
+    <meta name="keywords" content="web scraping MCP, web search MCP, give Claude internet access, YouTube transcript MCP, TikTok scraper, Reddit MCP, PDF to Markdown for LLM, Firecrawl alternative, Tavily alternative, MCP server no API key" />
     <link rel="canonical" href={`${site}/`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/urbanist-variable.woff2" as="font" type="font/woff2" crossorigin />

@@ -1,0 +1,195 @@
+---
+/*
+ * A topic page: one search people make, answered by what Svipall does about
+ * it. It wears the product page (its tokens, motion and the site header) but
+ * is not the product page: index.astro is left alone and these pages share
+ * this layout instead. Every page names its own canonical, and the FAQPage
+ * data is built from the questions the page shows, never from anything else.
+ */
+/* Inlined, not linked: a topic page is short and usually read once, so its
+   first paint should not wait on a second request for its styles. */
+import homeCss from '../styles/home.css?inline';
+import pageCss from '../styles/page.css?inline';
+import transitionsCss from '../styles/transitions.css?inline';
+import topicCss from '../styles/topic.css?inline';
+import MakerMark from '../components/MakerMark.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { RELEASES_URL } from '../lib/release';
+
+interface Faq {
+  q: string;
+  a: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  faq?: Faq[];
+}
+
+const { title, description, path, faq = [] } = Astro.props;
+const site = 'https://svipall.ilien.dev';
+const canonical = `${site}${path}`;
+
+const graph: object[] = [
+  {
+    '@type': 'WebPage',
+    '@id': canonical,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', name: 'Svipall', url: `${site}/` },
+    about: { '@type': 'SoftwareApplication', name: 'Svipall', url: `${site}/` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Svipall', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: title, item: canonical },
+    ],
+  },
+];
+if (faq.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+
+const topics = [
+  { href: '/video/', label: 'Videos: YouTube transcripts and frames' },
+  { href: '/tiktok/', label: 'TikTok scraper and transcripts' },
+  { href: '/reddit/', label: 'Reddit, Bluesky and Mastodon' },
+  { href: '/firecrawl-alternative/', label: 'A Firecrawl alternative' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/urbanist-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Svipall" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Svipall mark beside the wordmark" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site}/og.png`} />
+    <meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F3F1EF" media="(prefers-color-scheme: light)" />
+    <style is:inline set:html={homeCss + pageCss + transitionsCss + topicCss}></style>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (() => {
+        let t;
+        try { t = localStorage.getItem('starlight-theme'); } catch {}
+        document.documentElement.dataset.themeChoice = t === 'light' || t === 'dark' ? t : 'system';
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="th">
+      <div class="sky">
+        <header class="site-bar"><SiteHeader searchLink /></header>
+        <main id="top" class="tp">
+          <slot />
+
+          {faq.length > 0 && (
+            <section class="sec tp-faq" aria-labelledby="tp-faq-h">
+              <h2 id="tp-faq-h" class="rv"><b>Questions</b> people ask</h2>
+              <div class="tp-faq-list">
+                {faq.map((f) => (
+                  <details class="rv faq">
+                    <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg><span>{f.q}</span><svg class="ico pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section class="sec tp-get" aria-labelledby="tp-get-h">
+            <div class="tp-get-in rv">
+              <h2 id="tp-get-h"><b>Set up</b> in about a minute</h2>
+              <p class="sub">Free and open source. No account, no API key, no card. Your AI app installs it from one message, or Claude Code from three lines.</p>
+              <p class="tp-cta"><a class="hx-btn" href="/#get">Get it free</a><a class="hx-btn2" href="/docs/install/">Read the install guide</a></p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="tp-foot">
+          <nav class="tp-foot-in" aria-label="What people use Svipall for">
+            <b>Use it for</b>
+            <a href="/">Web scraping and web search for your AI</a>
+            {topics.map((t) => (
+              <a href={t.href} aria-current={t.href === path ? 'page' : undefined}>{t.label}</a>
+            ))}
+            <a href="/docs/">Docs</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <p class="credit">
+      <a href="https://ilien.dev" aria-label="Made by ilien">Made by <MakerMark size="1.6em" /></a>
+      <span>· <a href={RELEASES_URL}>Releases</a></span>
+    </p>
+    <script is:inline>
+      {
+      /* The same question motion the product page has: the row grows to its
+         answer while the answer rises in, and shrinks back while it fades. */
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (const d of document.querySelectorAll('details.faq')) {
+        const sum = d.querySelector('summary');
+        const ans = d.querySelector('p');
+        let moving = false;
+        sum.addEventListener('click', (e) => {
+          if (reduce || !ans) return;
+          e.preventDefault();
+          if (moving) return;
+          moving = true;
+          const ease = 'cubic-bezier(.2,.7,.2,1)';
+          const from = d.offsetHeight;
+          const shut = sum.offsetHeight + parseFloat(getComputedStyle(d).borderBottomWidth);
+          if (!d.open) {
+            d.open = true;
+            const to = d.offsetHeight;
+            ans.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: ease });
+            d.animate({ height: [from + 'px', to + 'px'] }, { duration: 380, easing: ease }).finished.finally(() => { moving = false; });
+          } else {
+            ans.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+            d.animate({ height: [from + 'px', shut + 'px'] }, { duration: 300, easing: ease }).finished.finally(() => {
+              d.open = false;
+              for (const a of ans.getAnimations()) a.cancel();
+              moving = false;
+            });
+          }
+        });
+      }
+      }
+    </script>
+    <script>
+      /* The theme switch, and moving to the docs without a reload. */
+      import '../scripts/site-router';
+    </script>
+  </body>
+</html>
