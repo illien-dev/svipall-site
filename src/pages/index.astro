@@ -16,7 +16,6 @@ import body from '../home/home.body.html?raw';
 import '../styles/home.css';
 import '../styles/page.css';
 import '../styles/transitions.css';
-import MakerMark from '../components/MakerMark.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { latestRelease, RELEASES_URL } from '../lib/release';
 
@@ -44,6 +43,16 @@ const title = 'Svipall: free web scraping MCP and web search for your AI';
 const description =
   'A free, open-source web scraping MCP and web search MCP for Claude, Cursor and Codex: pages past bot walls, YouTube, TikTok, Reddit and PDFs, on your computer.';
 
+/* The site's own name, which Google shows above every result in place of the
+   bare host. Only the home page carries it, as Google asks. */
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Svipall',
+  alternateName: ['Svipall web scraping MCP', 'svipall.ilien.dev'],
+  url: `${site}/`,
+};
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -55,7 +64,7 @@ const jsonLd = {
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  codeRepository: 'https://github.com/ilien-dev/svipall',
+  codeRepository: 'https://github.com/illien-dev/svipall',
   featureList: [
     'Reads web pages as Markdown, past "checking your browser" walls',
     'Web search without an API key',
@@ -81,6 +90,10 @@ const jsonLd = {
     <meta name="keywords" content="web scraping MCP, web search MCP, give Claude internet access, YouTube transcript MCP, TikTok scraper, Reddit MCP, PDF to Markdown for LLM, Firecrawl alternative, Tavily alternative, MCP server no API key" />
     <link rel="canonical" href={`${site}/`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/urbanist-variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Svipall" />
@@ -96,6 +109,7 @@ const jsonLd = {
     <meta name="twitter:image" content={`${site}/og.png`} />
     <meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F3F1EF" media="(prefers-color-scheme: light)" />
+    <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       (() => {
@@ -111,7 +125,7 @@ const jsonLd = {
   <body>
     <Fragment set:html={before} /><header class="site-bar"><SiteHeader home /></header><Fragment set:html={after} />
     <p class="credit">
-      <a href="https://ilien.dev" aria-label="Made by ilien">Made by <MakerMark size="1.6em" /></a>
+      <a href="https://github.com/illien-dev">Made by illien</a>
       <span>· <a href={RELEASES_URL}>Releases</a></span>
     </p>
     <script is:inline>

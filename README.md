@@ -1,12 +1,12 @@
 # svipall-site
 
-The website for [Svipall](https://github.com/ilien-dev/svipall), published at
+The website for [Svipall](https://github.com/illien-dev/svipall), published at
 [svipall.ilien.dev](https://svipall.ilien.dev). It has two parts: a product
 page that makes the case for the tool in plain words, and documentation that
 explains how it works.
 
 This repository is only the site. The product and its documentation live in
-[ilien-dev/svipall](https://github.com/ilien-dev/svipall).
+[illien-dev/svipall](https://github.com/illien-dev/svipall).
 
 ## What's in it
 
@@ -25,7 +25,7 @@ Astro 5 with Starlight, fully static. Search is Pagefind, built into Starlight.
 
 | Where the build runs | Docs source |
 |---|---|
-| Cloudflare (Workers Builds or Pages) or any CI | The newest stable `vX.Y.Z` tag of ilien-dev/svipall, cloned shallow and sparse |
+| Cloudflare (Workers Builds or Pages) or any CI | The newest stable `vX.Y.Z` tag of illien-dev/svipall, cloned shallow and sparse |
 | Your machine, with this repo as svipall's `site/` submodule | The parent checkout (`..`) |
 | Your machine, with svipall checked out beside this repo | `../svipall` |
 | `SVIPALL_SRC=<dir>` | That checkout |

@@ -1,7 +1,7 @@
 /*
  * sync-docs — turns the product repository's docs into this site's /docs.
  *
- * The docs are written once, in ilien-dev/svipall, as plain Markdown that
+ * The docs are written once, in illien-dev/svipall, as plain Markdown that
  * reads well on GitHub. Nothing about this site is allowed to leak into them:
  * no frontmatter, no site-only syntax. Everything Starlight needs is derived
  * here, at build time:
@@ -33,7 +33,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join, posix } from 'node:path';
 import GithubSlugger from 'github-slugger';
 
-const REPO = 'ilien-dev/svipall';
+const REPO = 'illien-dev/svipall';
 const GIT_URL = `https://github.com/${REPO}.git`;
 const STABLE = /^v(\d+)\.(\d+)\.(\d+)$/;
 const OUT = 'src/content/docs/docs';

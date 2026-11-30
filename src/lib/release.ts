@@ -26,7 +26,7 @@
  * a file that runs without a build, and both cost more than the repetition.
  */
 
-const REPO = 'ilien-dev/svipall';
+const REPO = 'illien-dev/svipall';
 const API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 
 /* Anchored at both ends: `v1.0.2-rc.1` must fail, and so must `1.0.2`. */
