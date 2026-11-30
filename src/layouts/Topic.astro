@@ -12,7 +12,6 @@ import homeCss from '../styles/home.css?inline';
 import pageCss from '../styles/page.css?inline';
 import transitionsCss from '../styles/transitions.css?inline';
 import topicCss from '../styles/topic.css?inline';
-import MakerMark from '../components/MakerMark.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { RELEASES_URL } from '../lib/release';
 
@@ -79,6 +78,10 @@ const topics = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/urbanist-variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Svipall" />
@@ -150,7 +153,7 @@ const topics = [
       </div>
     </div>
     <p class="credit">
-      <a href="https://ilien.dev" aria-label="Made by ilien">Made by <MakerMark size="1.6em" /></a>
+      <a href="https://github.com/illien-dev">Made by illien</a>
       <span>· <a href={RELEASES_URL}>Releases</a></span>
     </p>
     <script is:inline>

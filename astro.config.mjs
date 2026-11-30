@@ -33,7 +33,7 @@ export default defineConfig({
         alt: 'Svipall',
       },
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/ilien-dev/svipall' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/illien-dev/svipall' }],
       customCss: ['./src/styles/starlight.css', './src/styles/docs-shell.css', './src/generated/sidebar.css'],
       components: { Header: './src/components/DocsHeader.astro' },
       sidebar: docs.sidebar,
@@ -45,6 +45,12 @@ export default defineConfig({
         { tag: 'script', content: "try{document.documentElement.style.setProperty('--sky-delay',-(Date.now()%50000)+'ms')}catch(e){}try{if(sessionStorage.getItem('svt')){document.documentElement.classList.add('vt');sessionStorage.removeItem('svt')}}catch(e){}addEventListener('pageswap',function(e){if(e.viewTransition){try{sessionStorage.setItem('svt','1')}catch(_){}}})" },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://svipall.ilien.dev/og.png' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+        /* Raster icons beside the SVG one: Google's result favicon prefers a
+           square raster at a multiple of 48 px. */
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon-48.png', sizes: '48x48', type: 'image/png' } },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon-96.png', sizes: '96x96', type: 'image/png' } },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon-192.png', sizes: '192x192', type: 'image/png' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
       ],
       expressiveCode: { themes: ['github-dark', 'github-light'] },
       plugins: [starlightLinksValidator({ errorOnRelativeLinks: false, errorOnLocalLinks: false })],

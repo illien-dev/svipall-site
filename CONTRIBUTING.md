@@ -5,7 +5,7 @@ Thanks for wanting to help with the site. A few rules keep it manageable.
 ## The docs are not edited here
 
 Everything under `/docs` is built from `docs/` and `CHANGELOG.md` in
-[ilien-dev/svipall](https://github.com/ilien-dev/svipall). A fix to a docs page
+[illien-dev/svipall](https://github.com/illien-dev/svipall). A fix to a docs page
 goes to that repository. A pull request here that changes generated docs will be
 closed.
 

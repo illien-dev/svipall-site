@@ -278,7 +278,7 @@
 <div role="tabpanel" id="setup-claude" aria-labelledby="tab-claude" class="spanel">
 <div class="scol">
 <p class="sstep">1 · Copy this — Three lines</p>
-<div class="sbox"><pre id="code-claude" class="scode" aria-label="Three lines">/plugin marketplace add ilien-dev/svipall
+<div class="sbox"><pre id="code-claude" class="scode" aria-label="Three lines">/plugin marketplace add illien-dev/svipall
 /plugin install svipall@svipall
 /svipall:setup</pre><button type="button" class="scopy" data-copy-from="code-claude"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span data-copy-label>Copy</span></button></div>
 <p class="sstep">2 · Paste them into Claude Code, one at a time</p>
@@ -297,7 +297,7 @@
 <div class="scol">
 <p class="sstep">1 · Copy this — One message</p>
 <div class="sbox"><pre id="code-agent" class="scode" aria-label="One message">Install and configure Svipall by following the instructions here:
-https://raw.githubusercontent.com/ilien-dev/svipall/main/docs/install.md</pre><button type="button" class="scopy" data-copy-from="code-agent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span data-copy-label>Copy</span></button></div>
+https://raw.githubusercontent.com/illien-dev/svipall/main/docs/install.md</pre><button type="button" class="scopy" data-copy-from="code-agent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span data-copy-label>Copy</span></button></div>
 <p class="sstep">2 · Paste it into Cursor, Codex, opencode or any other harness that runs commands</p>
 <p class="sblurb">Your AI reads the install guide, installs Svipall and checks it. It asks whether you want CLI + Skill (lighter) or MCP + Skill (full).</p>
 </div>
@@ -314,10 +314,10 @@ https://raw.githubusercontent.com/ilien-dev/svipall/main/docs/install.md</pre><b
 <div class="scol">
 <p class="sstep">1 · Copy this — One line</p>
 <div class="sbox"><pre id="code-manual" class="scode" aria-label="One line"># macOS, Linux
-curl -fsSL https://raw.githubusercontent.com/ilien-dev/svipall/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/illien-dev/svipall/main/install.sh | sh
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/ilien-dev/svipall/main/install.ps1 | iex</pre><button type="button" class="scopy" data-copy-from="code-manual"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span data-copy-label>Copy</span></button></div>
+irm https://raw.githubusercontent.com/illien-dev/svipall/main/install.ps1 | iex</pre><button type="button" class="scopy" data-copy-from="code-manual"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span data-copy-label>Copy</span></button></div>
 <p class="sstep">2 · Run it in a terminal</p>
 <p class="sblurb">No toolchain needed. The install guide then shows how to connect it to your AI app, and svipall doctor tells you what works.</p>
 </div>
@@ -347,7 +347,7 @@ irm https://raw.githubusercontent.com/ilien-dev/svipall/main/install.ps1 | iex</
 <footer style="border-top:1px solid var(--line)">
 <div style="max-width:1280px;margin:0 auto;padding:40px 32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;font-size:15px;color:var(--quiet)">
 <span style="display:inline-flex;gap:10px;align-items:center"><img class="only-d" src="/brand/svipall-mark-dark.svg" alt="" style="width:24px;height:24px"><img class="only-l" src="/brand/svipall-mark.svg" alt="" style="width:24px;height:24px">Svipall — a different face at every gate.</span>
-<span style="display:inline-flex;gap:20px;flex-wrap:wrap"><a href="/docs/" style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path></svg>Documentation</a><a href="/docs/privacy/" style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Privacy</a><a href="https://github.com/ilien-dev/svipall" style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>Source code</a></span>
+<span style="display:inline-flex;gap:20px;flex-wrap:wrap"><a href="/docs/" style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path></svg>Documentation</a><a href="/docs/privacy/" style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Privacy</a><a href="https://github.com/illien-dev/svipall" style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>Source code</a></span>
 </div>
 <nav class="use-for" aria-label="What people use Svipall for"><b>Use it for</b><a href="/video/">Videos: YouTube transcripts and frames</a><a href="/tiktok/">TikTok scraper and transcripts</a><a href="/reddit/">Reddit, Bluesky and Mastodon</a><a href="/firecrawl-alternative/">A Firecrawl alternative</a></nav>
 </footer>

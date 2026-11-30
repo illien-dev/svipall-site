@@ -18,4 +18,4 @@ Svipall is one program (an MCP server, a CLI and a local REST API) written in Ru
 - [Features](https://svipall.ilien.dev/docs/features/): everything it does, tool by tool
 - [What it can't do](https://svipall.ilien.dev/docs/limits/): the limits, stated on purpose
 - [Privacy](https://svipall.ilien.dev/docs/privacy/): what leaves your computer
-- [Source code](https://github.com/ilien-dev/svipall)
+- [Source code](https://github.com/illien-dev/svipall)
