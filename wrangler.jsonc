@@ -1,6 +1,6 @@
 // The site is static: Workers serves dist/ as assets, nothing runs server-side.
 // Kept in the repo so the deploy does not depend on settings only the
-// dashboard knows. The custom domain (svipall.ilien.dev) stays in the dashboard.
+// dashboard knows. The custom domain (svipall.illien.dev) stays in the dashboard.
 {
   "name": "svipall-site",
   "compatibility_date": "2026-11-13",

@@ -19,7 +19,7 @@ if (!existsSync(GENERATED) || !existsSync('./src/generated/sidebar.css')) {
 const docs = JSON.parse(readFileSync(GENERATED, 'utf8'));
 
 export default defineConfig({
-  site: 'https://svipall.ilien.dev',
+  site: 'https://svipall.illien.dev',
   trailingSlash: 'ignore',
   /* Pages load on hover, so a click lands on a page that is already here. */
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
@@ -43,7 +43,7 @@ export default defineConfig({
         /* A same-site navigation that arrives through a view transition does not
            replay the header's entrance: the header is already on screen. */
         { tag: 'script', content: "try{document.documentElement.style.setProperty('--sky-delay',-(Date.now()%50000)+'ms')}catch(e){}try{if(sessionStorage.getItem('svt')){document.documentElement.classList.add('vt');sessionStorage.removeItem('svt')}}catch(e){}addEventListener('pageswap',function(e){if(e.viewTransition){try{sessionStorage.setItem('svt','1')}catch(_){}}})" },
-        { tag: 'meta', attrs: { property: 'og:image', content: 'https://svipall.ilien.dev/og.png' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://svipall.illien.dev/og.png' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
         /* Raster icons beside the SVG one: Google's result favicon prefers a
            square raster at a multiple of 48 px. */

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svipall.ilien.dev/sitemap-index.xml
+Sitemap: https://svipall.illien.dev/sitemap-index.xml

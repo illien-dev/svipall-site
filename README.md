@@ -1,7 +1,7 @@
 # svipall-site
 
 The website for [Svipall](https://github.com/illien-dev/svipall), published at
-[svipall.ilien.dev](https://svipall.ilien.dev). It has two parts: a product
+[svipall.illien.dev](https://svipall.illien.dev). It has two parts: a product
 page that makes the case for the tool in plain words, and documentation that
 explains how it works.
 

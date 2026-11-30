@@ -126,7 +126,7 @@ const html = `<!doctype html>
       <p class="line">Your AI asks. Svipall goes and gets the page.</p>
       <div class="foot">
         <span class="chip">/plugin install svipall@svipall</span>
-        <span class="host">svipall.ilien.dev</span>
+        <span class="host">svipall.illien.dev</span>
       </div>
     </div>
   </div>
