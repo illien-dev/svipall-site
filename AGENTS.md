@@ -1,12 +1,12 @@
 # Svipall site
 
-Published at **svipall.ilien.dev**. Two surfaces:
+Published at **svipall.illien.dev**. Two surfaces:
 
 - **`/`, the product page.** Hand-written, for a non-technical AI user. It is
   the only part of this site anyone edits by hand, and only when the product
   gains something big enough to show there.
 - **`/docs`, Starlight.** Never written here. `scripts/sync-docs.mjs`
-  generates it on every build from the product repo (ilien-dev/svipall):
+  generates it on every build from the product repo (illien-dev/svipall):
   `docs/README.md` is the index (each `##` is a sidebar group, each
   `- [Title](file.md): summary` is a page, in order), page titles come from
   each file's first `# heading`, links are rewritten to site URLs or GitHub at

@@ -1,6 +1,6 @@
 ---
 /*
- * MakerMark — the maker's signature: the ilien horizontal lockup, drawn.
+ * MakerMark — the maker's signature: the illien horizontal lockup, drawn.
  *
  * This is not this site's identity. The mark in `Mark.astro` is; this is the
  * mark of the person who made the thing that mark stands for, and the two must
@@ -8,19 +8,19 @@
  * for what it is rather than for what it draws.
  *
  * It must never be edited by hand. The geometry belongs to a third brand,
- * `ilien-dev-brand`, and is the exact output of that repository's
+ * `illien-dev-brand`, and is the exact output of that repository's
  * `components/mark/Lockup.astro` at `variant="horizontal"`, copied byte for
  * byte from the same component in `untitled-site`. A coordinate changed here
  * is a fork of somebody else's identity. After any retune upstream:
  *
- *   cd ../ilien-dev-brand && bun run build
+ *   cd ../illien-dev-brand && bun run build
  *   # then pull the <svg data-mark="lockup-horizontal"> out of dist/index.html
  *
  * Horizontal, because the footer credit is one line of running type and only
  * that variant sets the moth and the letters along a line. The eye-spots are
  * dropped by upstream's own rule (they need the moth's box at 64px or more;
  * here it is about 29px). The i-dots stay: they are letterforms, and an
- * "ilien" without them is misspelt.
+ * "illien" without them is misspelt.
  *
  * Single-ink `currentColor`, the monochrome variant upstream ships. It is
  * NOT --color-mark: the amber is this site's mark colour and this is somebody
@@ -51,7 +51,7 @@ const CLEAR_RATIO = ((30 * 1.40724) / 225.9).toFixed(4);
   fill="none"
   aria-hidden="true"
   focusable="false"
-  data-mark="ilien-lockup-horizontal"
+  data-mark="illien-lockup-horizontal"
 >
   <g transform="translate(0 -28.14474) scale(1.40724)" data-part="moth">
     <path
