@@ -2,7 +2,7 @@
  * The product page, "heat" direction. Tokens are keyed off <html data-theme>,
  * the key Starlight uses too. SVG art takes its colours from the c-* (fill),
  * s-* (stroke) and t-* (text) classes, so every drawing follows the theme.
- * Loops move only transform and opacity (CLAUDE.md rule 6); under reduced
+ * Loops move only transform and opacity (AGENTS.md rule 6); under reduced
  * motion every animation stops on its final, meaningful frame.
  */
 @font-face{font-family:'Urbanist';src:url('/fonts/urbanist-variable.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
